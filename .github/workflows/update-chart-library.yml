@@ -25,9 +25,31 @@ jobs:
       - name: Fetch latest chart data and jacket URLs
         run: python update_chart_library.py
 
+      - name: Refresh chart library cache key
+        run: |
+          python - <<'PY'
+          import hashlib
+          import re
+          from pathlib import Path
+
+          index_path = Path("index.html")
+          html = index_path.read_text(encoding="utf-8")
+          cache_key = hashlib.sha256(Path("chart-library.js").read_bytes()).hexdigest()[:16]
+          updated, replacements = re.subn(
+              r'(chart-library\.js\?v=)[^"]+',
+              rf"\g<1>{cache_key}",
+              html,
+          )
+          if replacements != 1:
+              raise SystemExit(
+                  f"Expected one chart-library cache key in index.html, found {replacements}."
+              )
+          index_path.write_text(updated, encoding="utf-8")
+          PY
+
       - name: Commit catalog update
         run: |
-          git add chart-library.js
+          git add chart-library.js index.html
           if git diff --cached --quiet; then
             echo "Chart library is already up to date."
             exit 0
