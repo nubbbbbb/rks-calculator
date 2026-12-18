@@ -5,17 +5,15 @@ import argparse
 import json
 import math
 import os
-import re
 import tempfile
 from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from xml.etree import ElementTree
 
 
-REPOSITORY = "ggmolly/phigros-tools"
+SOURCE_URL = "https://phigros.tools/game.json"
 LEVELS = ("EZ", "HD", "IN", "AT")
 ROOT = Path(__file__).resolve().parent
 DEFAULT_OUTPUT = ROOT / "chart-library.js"
@@ -38,26 +36,7 @@ def fetch_json(url):
         raise RuntimeError(f"Could not fetch valid JSON from {url}: {error}") from error
 
 
-def resolve_commit(ref):
-    if re.fullmatch(r"[0-9a-fA-F]{40}", ref):
-        return ref.lower()
-
-    url = f"https://github.com/{REPOSITORY}/commits/{ref}.atom"
-    try:
-        feed = ElementTree.fromstring(fetch_bytes(url))
-    except ElementTree.ParseError as error:
-        raise RuntimeError(f"Could not parse the GitHub commit feed for {ref!r}.") from error
-
-    atom = "{http://www.w3.org/2005/Atom}"
-    first_entry = feed.find(f"{atom}entry")
-    entry_id = first_entry.findtext(f"{atom}id") if first_entry is not None else None
-    match = re.search(r"Commit/([0-9a-fA-F]{40})$", entry_id or "")
-    if not match:
-        raise RuntimeError(f"GitHub did not provide a commit for ref {ref!r}.")
-    return match.group(1).lower()
-
-
-def build_library(source, commit):
+def build_library(source):
     manifest = source.get("manifest")
     entries = source.get("songs")
     if not isinstance(manifest, dict) or not isinstance(entries, list) or not entries:
@@ -132,19 +111,14 @@ def build_library(source, commit):
     return {
         "gameVersion": game_version,
         "sourceRevision": source_revision,
-        "sourceCommit": commit,
         "songs": songs,
     }
 
 
 def write_library(output_path, library):
-    source_url = (
-        f"https://github.com/{REPOSITORY}/blob/"
-        f"{library['sourceCommit']}/src/catalog.json"
-    )
     content = (
         "// Chart titles and difficulty constants sourced from phigros.tools.\n"
-        f"// Source: {source_url}\n"
+        f"// Source: {SOURCE_URL}\n"
         "window.PHIGROS_CHART_LIBRARY = "
         + json.dumps(library, ensure_ascii=False, indent=2)
         + ";\n"
@@ -175,11 +149,6 @@ def main():
         description="Fetch and regenerate the checked-in Phigros chart library."
     )
     parser.add_argument(
-        "--ref",
-        default="main",
-        help="phigros-tools branch, tag, or commit to fetch (default: main)",
-    )
-    parser.add_argument(
         "--output",
         type=Path,
         default=DEFAULT_OUTPUT,
@@ -189,12 +158,11 @@ def main():
     output_path = args.output.resolve()
 
     try:
-        commit = resolve_commit(args.ref)
-        source_url = (
-            f"https://raw.githubusercontent.com/{REPOSITORY}/"
-            f"{commit}/src/catalog.json"
-        )
-        library = build_library(fetch_json(source_url), commit)
+        game_data = fetch_json(SOURCE_URL)
+        source = game_data.get("catalog") if isinstance(game_data, dict) else None
+        if not isinstance(source, dict):
+            raise RuntimeError(f"The game data from {SOURCE_URL} has no catalog.")
+        library = build_library(source)
         write_library(output_path, library)
     except (OSError, RuntimeError) as error:
         parser.exit(1, f"error: {error}\n")
@@ -203,7 +171,7 @@ def main():
     print(
         f"Updated {output_path}: {len(library['songs'])} songs, "
         f"{chart_count} charts, game version {library['gameVersion']} "
-        f"(source {commit[:12]})."
+        f"(revision {library['sourceRevision'][:12]})."
     )
 
 

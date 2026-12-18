@@ -2,12 +2,6 @@ name: Update chart library
 
 on:
   workflow_dispatch:
-    inputs:
-      ref:
-        description: phigros-tools branch, tag, or commit
-        required: false
-        default: main
-        type: string
 
 permissions:
   contents: write
@@ -29,9 +23,7 @@ jobs:
           python-version: "3.x"
 
       - name: Fetch latest chart data and jacket URLs
-        env:
-          PHIGROS_TOOLS_REF: ${{ inputs.ref }}
-        run: python update_chart_library.py --ref "${PHIGROS_TOOLS_REF:-main}"
+        run: python update_chart_library.py
 
       - name: Commit catalog update
         run: |
