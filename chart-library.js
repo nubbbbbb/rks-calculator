@@ -1,9 +1,8 @@
 // Chart titles and difficulty constants sourced from phigros.tools.
-// Source: https://github.com/ggmolly/phigros-tools/blob/df288a1f9da4e0cf29b9025a3828b09352affb54/src/catalog.json
+// Source: https://phigros.tools/game.json
 window.PHIGROS_CHART_LIBRARY = {
-  "gameVersion": 157,
-  "sourceRevision": "ae15fceed1ea2cd1aa58695def0d65c93834f9aa6f2a5ddc1c2e19cf8aa0ad4e",
-  "sourceCommit": "df288a1f9da4e0cf29b9025a3828b09352affb54",
+  "gameVersion": 163,
+  "sourceRevision": "b28b9c7ff382f8a4fb700afd401afdd22aed546bc894e2fba6a8074546bca907",
   "songs": [
     {
       "id": "000AinSophAur.Yumeji",
@@ -2417,7 +2416,7 @@ window.PHIGROS_CHART_LIBRARY = {
         },
         {
           "diff": "IN",
-          "constant": 16.8
+          "constant": 16.9
         },
         {
           "diff": "AT",
@@ -3278,6 +3277,20 @@ window.PHIGROS_CHART_LIBRARY = {
       ]
     },
     {
+      "id": "Introduction",
+      "name": "Introduction",
+      "label": "Introduction",
+      "scoreKey": "Introduction",
+      "artist": "姜米条",
+      "jacket": "https://phigros.tools/covers/Introduction.avif",
+      "charts": [
+        {
+          "diff": "EZ",
+          "constant": 1
+        }
+      ]
+    },
+    {
       "id": "InvertedWorld.ARForest",
       "name": "Inverted World",
       "label": "Inverted World",
@@ -3296,6 +3309,10 @@ window.PHIGROS_CHART_LIBRARY = {
         {
           "diff": "IN",
           "constant": 15.5
+        },
+        {
+          "diff": "AT",
+          "constant": 16.5
         }
       ]
     },
@@ -3906,6 +3923,32 @@ window.PHIGROS_CHART_LIBRARY = {
       ]
     },
     {
+      "id": "NeverSayGoodbye.黒魔",
+      "name": "Never Say Goodbye",
+      "label": "Never Say Goodbye",
+      "scoreKey": "Never Say Goodbye",
+      "artist": "黒魔",
+      "jacket": "https://phigros.tools/covers/NeverSayGoodbye.%E9%BB%92%E9%AD%94.avif",
+      "charts": [
+        {
+          "diff": "EZ",
+          "constant": 6.5
+        },
+        {
+          "diff": "HD",
+          "constant": 12.3
+        },
+        {
+          "diff": "IN",
+          "constant": 16.4
+        },
+        {
+          "diff": "AT",
+          "constant": 17.4
+        }
+      ]
+    },
+    {
       "id": "NextTime.SaMZIng",
       "name": "Next Time",
       "label": "Next Time",
@@ -4126,6 +4169,28 @@ window.PHIGROS_CHART_LIBRARY = {
       ]
     },
     {
+      "id": "OMG.DopamnevszEnsEn",
+      "name": "OMG",
+      "label": "OMG",
+      "scoreKey": "OMG",
+      "artist": "Dopam!ne vs zEnsEn",
+      "jacket": "https://phigros.tools/covers/OMG.DopamnevszEnsEn.avif",
+      "charts": [
+        {
+          "diff": "EZ",
+          "constant": 3.5
+        },
+        {
+          "diff": "HD",
+          "constant": 8.6
+        },
+        {
+          "diff": "IN",
+          "constant": 15.2
+        }
+      ]
+    },
+    {
       "id": "OnAndOn.ETIAfeatJenga",
       "name": "On And On!!",
       "label": "On And On!!",
@@ -4328,6 +4393,28 @@ window.PHIGROS_CHART_LIBRARY = {
         {
           "diff": "AT",
           "constant": 17.5
+        }
+      ]
+    },
+    {
+      "id": "PierrotFixer.ルゼ",
+      "name": "Pierrot Fixer",
+      "label": "Pierrot Fixer",
+      "scoreKey": "Pierrot Fixer",
+      "artist": "ルゼ",
+      "jacket": "https://phigros.tools/covers/PierrotFixer.%E3%83%AB%E3%82%BC.avif",
+      "charts": [
+        {
+          "diff": "EZ",
+          "constant": 5.5
+        },
+        {
+          "diff": "HD",
+          "constant": 12.8
+        },
+        {
+          "diff": "IN",
+          "constant": 16.6
         }
       ]
     },
@@ -5366,6 +5453,32 @@ window.PHIGROS_CHART_LIBRARY = {
       ]
     },
     {
+      "id": "STARGAZERS.proxime",
+      "name": "STARGAZERS",
+      "label": "STARGAZERS",
+      "scoreKey": "STARGAZERS",
+      "artist": "proxime()",
+      "jacket": "https://phigros.tools/covers/STARGAZERS.proxime.avif",
+      "charts": [
+        {
+          "diff": "EZ",
+          "constant": 5.5
+        },
+        {
+          "diff": "HD",
+          "constant": 11.4
+        },
+        {
+          "diff": "IN",
+          "constant": 16.3
+        },
+        {
+          "diff": "AT",
+          "constant": 17.3
+        }
+      ]
+    },
+    {
       "id": "Stasis.Maozon",
       "name": "Stasis",
       "label": "Stasis",
@@ -5928,6 +6041,28 @@ window.PHIGROS_CHART_LIBRARY = {
         {
           "diff": "IN",
           "constant": 13.5
+        }
+      ]
+    },
+    {
+      "id": "WrittenLines.Iris",
+      "name": "Written Lines",
+      "label": "Written Lines",
+      "scoreKey": "Written Lines",
+      "artist": "Iris",
+      "jacket": "https://phigros.tools/covers/WrittenLines.Iris.avif",
+      "charts": [
+        {
+          "diff": "EZ",
+          "constant": 4.5
+        },
+        {
+          "diff": "HD",
+          "constant": 9.5
+        },
+        {
+          "diff": "IN",
+          "constant": 14.7
         }
       ]
     },
